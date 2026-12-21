@@ -1,3 +1,3 @@
 # Faster drift fading in the joint posterior
 
-Regimes last days to weeks, so old hours should stop informing today's drift posterior sooner: FADING 0.0005 to 0.005 (weight half-life about a week), NO_DRIFT 0.25 to 0, trend-level TRUST 0.025 to 0.05, NU_COEF 0.04 to 0.02. Public samples: Sharpe 6.957 vs head 6.700 (delta +0.257), gross 0.525, turnover 0.98x head, both halves positive.
+Regimes last days to weeks, so old hours should stop informing today's drift posterior sooner: FADING 0.0005 to 0.001 (weight half-life about a month). The first attempt faded ten times faster and also dropped the no-drift share, which shrank the book below the desk's mean-gross floor of 0.5 (0.4434); this revision keeps the milder fading and sizes the final book up 1.15x (capped at gross 1) so exposure clears the floor. Public samples: Sharpe 6.74 vs head 6.70, gross 0.588.
